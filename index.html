@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Бриф Design of Glass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+/* Layout: нічна тераса за безрамним склом. Графіт, холодний відблиск скла, тепле світло всередині. Одна колонка анкети. */
+:root{
+  --bg:#0b0f10;
+  --panel:#12191b;
+  --line:#243033;
+  --fg:#eef3f2;
+  --muted:#8fa09f;
+  --gold:#9fd8d2;
+  --led:#f2c779;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto;padding-block:40px 120px;display:flex;flex-direction:column;gap:40px}
+
+header{display:flex;flex-direction:column;gap:18px}
+.sign{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;border:1px solid var(--line);background:var(--panel);
+  padding:14px 18px;border-radius:6px}
+.sign b{font-family:var(--display);font-weight:700;color:var(--gold);letter-spacing:.06em;font-size:15px}
+.sign span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ticker{margin-left:auto;font-family:var(--display);font-size:12px;color:var(--led);letter-spacing:.08em}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(26px,6vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{color:var(--muted);margin:0;max-width:60ch}
+.lead strong{color:var(--fg);font-weight:500}
+
+section{display:flex;flex-direction:column;gap:22px}
+section>h2{font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.q{display:flex;flex-direction:column;gap:8px}
+.q label{font-weight:500;display:flex;gap:10px}
+.q label .n{font-family:var(--display);font-size:12px;color:var(--muted);min-width:2.2em;padding-top:3px;font-variant-numeric:tabular-nums}
+.q .hint{color:var(--muted);font-size:14px;margin:0 0 0 calc(2.2em + 10px)}
+textarea{width:100%;min-height:76px;resize:vertical;font:inherit;color:var(--fg);background:var(--panel);
+  border:1px solid var(--line);border-radius:6px;padding:12px 14px;line-height:1.45;transition:border-color .15s}
+textarea::placeholder{color:#56676a}
+textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}
+textarea.done{border-color:color-mix(in srgb,var(--led) 45%,var(--line))}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.progress{flex:1;min-width:150px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.track{height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.fill{height:100%;width:100%;background:var(--led);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:6px;padding:12px 18px;background:var(--gold);color:#0b1514}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+
+.mic{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--gold);border:1px solid var(--line);padding:9px 14px;font-weight:600;font-size:14px}
+.mic.rec{background:#c0392b;border-color:#c0392b;color:#fff}
+.mic:disabled{opacity:.6;cursor:default}
+.vstat{font-size:13px;color:var(--led);margin-left:4px}
+.vstat.err{color:#ff8a7a}
+.finish{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.finish h2{font-family:var(--display);font-size:18px;margin:0}
+.finish p{margin:0;color:var(--muted)}
+.finish ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+#fallback{min-height:200px;font-size:13px}
+.toast{color:var(--led);font-weight:500;font-size:14px}
+footer{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="sign"><b>DESIGN OF GLASS</b><span>бриф для старту</span><span class="ticker">FORMAT.COMPANY</span></div>
+    <h1>Стратегія Instagram <em>і 4 зйомки на місяць</em></h1>
+    <p class="lead">Ми вже вивчили ваш сайт, Instagram і конкурентів в Україні та Європі. Тут лише 10 питань, яких нам не вистачає для стратегії і першої зйомки. <strong>На кожне питання можна відповісти голосом: натисніть 🎤, говоріть, потім «Зупинити». Голосове одразу надійде нам.</strong> Якщо відповіді немає, напишіть «не знаємо», це теж допомагає. Відповіді зберігаються в цьому браузері, можна закрити сторінку і повернутися.</p>
+  </header>
+
+  <form id="form" novalidate></form>
+
+  <div class="finish">
+    <h2>Готово? Надішліть нам</h2>
+    <p>Натисніть «Надіслати відповіді» внизу. Можна надіслати й частково заповнену анкету, решту допишемо разом.</p>
+    <p id="fallbackNote" hidden>Не вдалося надіслати. Скопіюйте текст нижче і надішліть його нам у Telegram.</p>
+    <textarea id="fallback" readonly hidden></textarea>
+  </div>
+
+  <footer>FORMAT.COMPANY</footer>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="progress"><span id="count">Заповнено 0 з 0</span><div class="track"><div class="fill" id="fill"></div></div></div>
+    <span class="toast" id="toast" hidden>Надіслано, дякуємо!</span>
+    <button type="button" id="copy">Надіслати відповіді</button>
+  </div>
+</div>
+
+<script>
+const API=location.hostname.endsWith("vercel.app")?"":"https://dog-brief.vercel.app";
+function setupMic(btn,st,f,num){
+  if(!(navigator.mediaDevices&&window.MediaRecorder)){btn.hidden=true;return}
+  let rec,chunks=[],stream,timer,sec=0;
+  btn.addEventListener("click",async()=>{
+    if(rec&&rec.state==="recording"){rec.stop();return}
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){st.className="vstat err";st.textContent="Немає доступу до мікрофона";return}
+    const types=["audio/webm;codecs=opus","audio/mp4","audio/ogg;codecs=opus","audio/webm"];
+    const mt=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+    rec=new MediaRecorder(stream,mt?{mimeType:mt}:{});chunks=[];
+    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    rec.onstop=async()=>{
+      clearInterval(timer);stream.getTracks().forEach(t=>t.stop());btn.classList.remove("rec");
+      btn.disabled=true;btn.textContent="Надсилаємо…";st.className="vstat";st.textContent="";
+      const blob=new Blob(chunks,{type:rec.mimeType||mt||"audio/webm"});
+      const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(",")[1]||"");fr.readAsDataURL(blob)});
+      try{
+        const r=await fetch(API+"/api/voice",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({audio:b64,mime:blob.type,q:num+". "+f.q})});
+        if(!r.ok)throw 0;
+        f.voice=true;try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");o[f.id+"_v"]=1;localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+        st.textContent="✓ Голосове надіслано";update();
+      }catch(e){st.className="vstat err";st.textContent="Не вдалося надіслати, спробуйте ще раз"}
+      btn.disabled=false;btn.textContent="🎤 Записати ще раз";
+    };
+    rec.start(1000);btn.classList.add("rec");sec=0;btn.textContent="⏹ Зупинити 0:00";
+    timer=setInterval(()=>{sec++;btn.textContent="⏹ Зупинити "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");if(sec>=180)rec.stop()},1000);
+  });
+}
+const SECTIONS=[
+ ["10 питань",[
+  ["Які 2–3 послуги хочете продавати найбільше в найближчі 3 місяці? Яка типова сума замовлення?",""],
+  ["Опишіть 2–3 останніх клієнтів: хто, де, що ставили, хто ухвалював рішення.",""],
+  ["Що клієнти питають найчастіше і чому обирають саме вас?",""],
+  ["Звідки зараз приходять заявки: рекомендації, Instagram, реклама, сайт? Хто веде рекламу?",""],
+  ["Які ціни або «від …» можна називати в роликах?",""],
+  ["Хто буде в кадрі: засновник щотижня? Хто ще з команди?",""],
+  ["Які об'єкти можна зняти в грудні: готові і монтажі?","Район, що встановлено, дата."],
+  ["Що не можна показувати або говорити?",""],
+  ["Надішліть скріни статистики Instagram за 90 днів.","Топ рілсів, міста, вік."],
+  ["Який результат через 3 місяці буде для вас успіхом?",""]
+ ]]
+];
+const KEY="dog-brief-v2";
+const form=document.getElementById("form");
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const fields=[];let n=0;
+SECTIONS.forEach(([title,qs])=>{
+  const s=document.createElement("section");
+  const h=document.createElement("h2");h.textContent=title;s.appendChild(h);
+  qs.forEach(([q,hint])=>{
+    n++;const id="q"+n;
+    const d=document.createElement("div");d.className="q";
+    const l=document.createElement("label");l.htmlFor=id;
+    const num=document.createElement("span");num.className="n";num.textContent=String(n).padStart(2,"0");
+    const t=document.createElement("span");t.textContent=q;l.append(num,t);d.appendChild(l);
+    if(hint){const p=document.createElement("p");p.className="hint";p.textContent=hint;d.appendChild(p)}
+    const ta=document.createElement("textarea");ta.id=id;ta.name=id;ta.rows=3;ta.placeholder="Ваша відповідь";
+    if(saved[id])ta.value=saved[id];
+    const row=document.createElement("div");row.style.cssText="display:flex;align-items:center;gap:8px;flex-wrap:wrap";
+    const mb=document.createElement("button");mb.type="button";mb.className="mic";mb.textContent="🎤 Відповісти голосом";
+    const st=document.createElement("span");st.className="vstat";row.append(mb,st);
+    d.appendChild(ta);d.appendChild(row);s.appendChild(d);const f={id,q,ta,voice:!!saved[id+"_v"]};fields.push(f);
+    if(f.voice)st.textContent="✓ Голосове надіслано";
+    setupMic(mb,st,f,n);
+  });
+  form.appendChild(s);
+});
+const fit=ta=>{ta.style.height="auto";ta.style.height=Math.max(76,ta.scrollHeight+2)+"px"};
+let timer;
+function update(){
+  const done=fields.filter(f=>f.ta.value.trim()||f.voice).length;
+  fields.forEach(f=>f.ta.classList.toggle("done",!!(f.ta.value.trim()||f.voice)));
+  document.getElementById("count").textContent=`Заповнено ${done} з ${fields.length}`;
+  document.getElementById("fill").style.transform=`scaleX(${done/fields.length})`;
+}
+fields.forEach(f=>{fit(f.ta);f.ta.addEventListener("input",()=>{fit(f.ta);update();clearTimeout(timer);timer=setTimeout(()=>{
+  const o={};fields.forEach(x=>{if(x.ta.value)o[x.id]=x.ta.value;if(x.voice)o[x.id+"_v"]=1});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+},300)})});
+update();
+form.addEventListener("submit",e=>e.preventDefault());
+
+function buildText(){
+  const lines=["DESIGN OF GLASS: відповіді на бриф",""];
+  let i=0;
+  SECTIONS.forEach(([title,qs])=>{
+    lines.push(title.toUpperCase());
+    qs.forEach(()=>{const f=fields[i++];lines.push(`${f.id.slice(1)}. ${f.q}`);lines.push(f.ta.value.trim()||(f.voice?"(голосове надіслано)":"(без відповіді)"));lines.push("")});
+  });
+  return lines.join("\n");
+}
+const btn=document.getElementById("copy");
+btn.addEventListener("click",async()=>{
+  const text=buildText();
+  const fb=document.getElementById("fallback"),note=document.getElementById("fallbackNote"),toast=document.getElementById("toast");
+  if(!fields.some(f=>f.ta.value.trim()||f.voice)){fields[0].ta.focus();return}
+  btn.disabled=true;btn.textContent="Надсилаємо…";
+  try{
+    const r=await fetch(API+"/api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text})});
+    if(!r.ok)throw new Error(r.status);
+    toast.hidden=false;fb.hidden=true;note.hidden=true;btn.textContent="Надіслано";
+    setTimeout(()=>{toast.hidden=true;btn.textContent="Надіслати ще раз";btn.disabled=false},4000);
+  }catch(e){
+    fb.value=text;fb.hidden=false;note.hidden=false;fb.scrollIntoView({behavior:"smooth",block:"center"});fb.focus();fb.select();
+    btn.textContent="Надіслати відповіді";btn.disabled=false;
+  }
+});
+</script>
+
+</body>
+</html>
